@@ -16,7 +16,7 @@ cv/index.html              Web CV + PDF downloads
 404.html                   Not-found page; also redirects old URLs (/thoughts/, /publications/, /talks/ …)
 assets/css/site.css        All styles; colour tokens at the top, dark theme via html[data-theme="dark"]
 assets/js/site.js          Language and theme toggles
-assets/img/                Avatar (jpg + webp), favicons, og.png (1200×630 social preview)
+assets/img/                Photo (jpg + webp, uncropped 3:4), favicons, og.png (1200×630 social preview)
 files/                     CV PDFs, plus paper.pdf and poster.jpg (old URLs that the CVs link to)
 images/ssrn.png            Kept from the old site for the same reason
 tools/blog.py              Blog builder (Python 3, standard library only)

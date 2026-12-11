@@ -140,7 +140,7 @@ html:not(.js) .tool, html:not(.js) .nav__sep { display: none; }
 
 /* ---------- Intro ---------- */
 .intro { padding: 52px 0 48px; align-items: start; }
-.avatar { width: 124px; height: 124px; border-radius: 50%; object-fit: cover; background: var(--chip); }
+.avatar { display: block; width: 100%; max-width: 152px; height: auto; border-radius: 4px; background: var(--chip); }  /* full photo, original 3:4 ratio, never cropped */
 .name { font-size: 34px; line-height: 1.15; font-weight: 600; letter-spacing: -.024em; }
 .name .keep { margin-left: .28em; font-weight: 400; color: var(--ink-3); letter-spacing: -.01em; }
 .lead {
@@ -331,7 +331,7 @@ html[data-lang="zh"] .prose .pull { letter-spacing: 0; line-height: 1.7; }
   .label { margin-bottom: 14px; }
   .label small { display: inline; margin-left: 8px; }
   .intro { padding: 20px 0 32px; }
-  .avatar { width: 76px; height: 76px; margin-bottom: 18px; }
+  .avatar { width: 120px; margin-bottom: 20px; }
   .name { font-size: 28px; }
   .lead, html[data-lang="zh"] .lead { font-size: 18.5px; }
   .focus h3 { font-size: 21px; }

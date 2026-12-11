@@ -2,7 +2,7 @@
 .env
 .env.*
 
-# Source photo (the site uses assets/img/avatar-*)
+# Source photo (the site uses assets/img/photo-*)
 /qixuanwang.jpg
 
 # macOS / tooling
