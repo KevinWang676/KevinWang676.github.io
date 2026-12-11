@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-theme="light"
+  data-title-en="Page not found — Qixuan Wang"
+  data-title-zh="页面不存在 — 王启轩"
+  data-desc-en="This page doesn’t exist."
+  data-desc-zh="页面不存在。">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Page not found — Qixuan Wang</title>
+  <meta name="description" content="This page doesn’t exist.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <script>
+    /* Addresses from earlier versions of this site → where they live now. */
+    (function () {
+      var p = location.pathname.replace(/\/index\.html$/, "/").replace(/([^/])$/, "$1/");
+      var map = {
+        "/about/": "/",
+        "/publications/": "/cv/#research",
+        "/portfolio/": "/#focus",
+        "/talks/": "/#talks",
+        "/teaching/": "/cv/",
+        "/thoughts/": "/blog/",
+        "/essays/": "/blog/",
+        "/posts/": "/blog/",
+        "/year-archive/": "/blog/",
+        "/one-more-thing/": "/blog/",
+        "/tags/": "/blog/",
+        "/categories/": "/blog/",
+        "/sitemap/": "/",
+        "/cv.html/": "/cv/",
+        "/files/cv.pdf/": "/cv/"
+      };
+      var to = map[p] || (/^\/(posts|thoughts|year-archive)\//.test(p) ? "/blog/" : null)
+        || (/^\/(files\/)?[^\/]+\.(pdf|docx?)\/$/i.test(p) ? "/cv/" : null);  // old CV files (/files/cv.pdf, 王启轩简历.pdf, …)
+      if (to) location.replace(to);
+    })();
+    (function () {
+      var d = document.documentElement, s = null;
+      try { s = window.localStorage; } catch (e) {}
+      function get(k) { try { return s && s.getItem(k); } catch (e) { return null; } }
+      var q = (location.search.match(/[?&]lang=(zh|en)/) || [])[1];
+      var l = q || get("qw-lang") || ((navigator.language || "").toLowerCase().indexOf("zh") === 0 ? "zh" : "en");
+      if (l !== "zh") l = "en";
+      d.setAttribute("data-lang", l);
+      d.lang = l === "zh" ? "zh-CN" : "en";
+      var t = get("qw-theme");
+      if (t !== "dark" && t !== "light") t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      d.setAttribute("data-theme", t);
+      d.className += " js";
+      var title = d.getAttribute("data-title-" + l);
+      if (title) document.title = title;
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="zh-CN">跳到正文</span></a>
+  <!-- nav -->
+  <header class="nav">
+    <div class="wrap nav__inner">
+      <a class="nav__name" href="/"><span lang="en">Qixuan Wang</span><span lang="zh-CN">王启轩</span></a>
+      <nav class="nav__links" aria-label="Primary" data-aria-en="Primary" data-aria-zh="主导航">
+        <a href="/blog/"><span lang="en">Blog</span><span lang="zh-CN">博客</span></a>
+        <a href="/cv/"><span lang="en">CV</span><span lang="zh-CN">简历</span></a>
+        <span class="nav__sep" aria-hidden="true"></span>
+        <button class="tool tool--lang" type="button" data-action="lang" data-aria-en="切换到中文" data-aria-zh="Switch to English" aria-label="切换到中文"><span lang="en">中文</span><span lang="zh-CN">EN</span></button>
+        <button class="tool tool--theme" type="button" data-action="theme" data-aria-en="Switch between light and dark" data-aria-zh="切换浅色 / 深色模式" aria-label="Switch between light and dark">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 14.6A8.4 8.4 0 0 1 9.4 3.6a8.4 8.4 0 1 0 11 11Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+  <!-- /nav -->
+  <main id="main" class="wrap">
+    <section class="row row--first lost" aria-labelledby="title">
+      <p class="label">404</p>
+      <div>
+        <h1 class="page-title" id="title"><span lang="en">Page not found.</span><span lang="zh-CN">页面不存在。</span></h1>
+        <p class="page-sub"><span lang="en">It may have moved when this site was rebuilt.</span><span lang="zh-CN">网站改版后，这个页面可能换了地址。</span></p>
+        <p class="page-links">
+          <a href="/"><span lang="en">Home</span><span lang="zh-CN">首页</span></a>
+          <a href="/blog/"><span lang="en">Blog</span><span lang="zh-CN">博客</span></a>
+          <a href="/cv/"><span lang="en">CV</span><span lang="zh-CN">简历</span></a>
+        </p>
+      </div>
+    </section>
+  </main>
+  <!-- footer -->
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <p><span class="copy">©</span> <span data-year>2026</span> Qixuan Wang <span class="keep" lang="zh-CN">王启轩</span> · <span lang="en">Shanghai</span><span lang="zh-CN">上海</span></p>
+      <p class="footer__links">
+        <a href="mailto:qixuanwang@sjtu.edu.cn">qixuanwang@sjtu.edu.cn</a>
+        <a href="https://github.com/KevinWang676">GitHub</a>
+        <a href="/blog/feed.xml">RSS</a>
+      </p>
+    </div>
+  </footer>
+  <!-- /footer -->
+  <script src="/assets/js/site.js" defer></script>
+</body>
+</html>

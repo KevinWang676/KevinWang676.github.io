@@ -1,31 +1,82 @@
-A Github Pages template for academic websites. This was forked (then detached) by [Stuart Geiger](https://github.com/staeiou) from the [Minimal Mistakes Jekyll Theme](https://mmistakes.github.io/minimal-mistakes/), which is © 2016 Michael Rose and released under the MIT License. See LICENSE.md.
+# kevinwang676.github.io
 
-I think I've got things running smoothly and fixed some major bugs, but feel free to file issues or make pull requests if you want to improve the generic template / theme.
+Personal site of Qixuan Wang (王启轩). It is bilingual (English / 中文), with light and dark themes. It is a plain static site: no framework and no external requests, so it loads fast from mainland China too.
 
-### Note: if you are using this repo and now get a notification about a security vulnerability, delete the Gemfile.lock file. 
+The design is deliberately quiet. Each page is a column of labels on the left with content on the right, so everything that matters fits on one or two screens. There are no animations and no decoration.
 
-# Instructions
+## Structure
 
-1. Register a GitHub account if you don't have one and confirm your e-mail (required!)
-1. Fork [this repository](https://github.com/academicpages/academicpages.github.io) by clicking the "fork" button in the top right. 
-1. Go to the repository's settings (rightmost item in the tabs that start with "Code", should be below "Unwatch"). Rename the repository "[your GitHub username].github.io", which will also be your website's URL.
-1. Set site-wide configuration and create content & metadata (see below -- also see [this set of diffs](http://archive.is/3TPas) showing what files were changed to set up [an example site](https://getorg-testacct.github.io) for a user with the username "getorg-testacct")
-1. Upload any files (like PDFs, .zip files, etc.) to the files/ directory. They will appear at https://[your GitHub username].github.io/files/example.pdf.  
-1. Check status by going to the repository settings, in the "GitHub pages" section
-1. (Optional) Use the Jupyter notebooks or python scripts in the `markdown_generator` folder to generate markdown files for publications and talks from a TSV file.
+```
+index.html                 Home: intro · Focus (To B / To C) · Blog · Talks & press · Background
+blog/index.html            All posts, grouped by year
+blog/<slug>/index.html     One page per post
+blog/posts.json            Post list: the single source of truth for titles, dates and summaries
+blog/feed.xml              RSS (generated)
+cv/index.html              Web CV + PDF downloads
+404.html                   Not-found page; also redirects old URLs (/thoughts/, /publications/, /talks/ …)
+assets/css/site.css        All styles; colour tokens at the top, dark theme via html[data-theme="dark"]
+assets/js/site.js          Language and theme toggles
+assets/img/                Avatar (jpg + webp), favicons, og.png (1200×630 social preview)
+files/                     CV PDFs, plus paper.pdf and poster.jpg (old URLs that the CVs link to)
+images/ssrn.png            Kept from the old site for the same reason
+tools/blog.py              Blog builder (Python 3, standard library only)
+sitemap.xml, robots.txt    For search engines (the sitemap is generated)
+.nojekyll                  Tells GitHub Pages to serve the files as-is
+```
 
-See more info at https://academicpages.github.io/
+## Writing a blog post
 
-## To run locally (not on GitHub Pages, to serve on your own computer)
+```bash
+python3 tools/blog.py new my-post-slug
+```
 
-1. Clone the repository and made updates as detailed above
-1. Make sure you have ruby-dev, bundler, and nodejs installed: `sudo apt install ruby-dev ruby-bundler nodejs`
-1. Run `bundle clean` to clean up the directory (no need to run `--force`)
-1. Run `bundle install` to install ruby dependencies. If you get errors, delete Gemfile.lock and try again.
-1. Run `bundle exec jekyll liveserve` to generate the HTML and serve it from `localhost:4000` the local server will automatically rebuild and refresh the pages on change.
+This adds an entry to `blog/posts.json` and creates `blog/my-post-slug/index.html`. Then:
 
-# Changelog -- bugfixes and enhancements
+1. In `blog/posts.json`, set the post's `date` (`YYYY-MM` or `YYYY-MM-DD`), `title_en` / `title_zh`, and one-sentence `dek_en` / `dek_zh`. `source_en` / `source_zh` are optional, e.g. "Adapted from my talk at …".
+2. In the post's `index.html`, write the text between `<!-- prose -->` and `<!-- /prose -->`. Write every paragraph twice:
 
-There is one logistical issue with a ready-to-fork template theme like academic pages that makes it a little tricky to get bug fixes and updates to the core theme. If you fork this repository, customize it, then pull again, you'll probably get merge conflicts. If you want to save your various .yml configuration files and markdown files, you can delete the repository and fork it again. Or you can manually patch. 
+   ```html
+   <p lang="en">English paragraph.</p>
+   <p lang="zh-CN">中文段落。</p>
+   <h2 lang="en">Heading</h2>
+   <h2 lang="zh-CN">小标题</h2>
+   <p class="pull" lang="en">A pull quote.</p>
+   <p class="pull" lang="zh-CN">引文。</p>
+   ```
 
-To support this, all changes to the underlying code appear as a closed issue with the tag 'code change' -- get the list [here](https://github.com/academicpages/academicpages.github.io/issues?q=is%3Aclosed%20is%3Aissue%20label%3A%22code%20change%22%20). Each issue thread includes a comment linking to the single commit or a diff across multiple commits, so those with forked repositories can easily identify what they need to patch.
+3. Run `python3 tools/blog.py`.
+
+The build rewrites everything around the text: the post page itself, older/newer links, the lists on the home page ("Latest post" plus the latest five) and on `/blog/`, the RSS feed, the sitemap, and the shared nav and footer on every page. Edit the nav and footer in `tools/blog.py`, not by hand. Running the build twice changes nothing.
+
+## Deploy (GitHub Pages)
+
+This folder is the git clone of `KevinWang676/KevinWang676.github.io` (branch `master`). GitHub Pages serves the root of `master` as-is (`.nojekyll` turns Jekyll off), at https://kevinwang676.github.io/.
+
+To publish a change:
+
+```bash
+python3 tools/blog.py          # only if you touched the blog, nav or footer
+git add -A
+git commit -m "Describe the change"
+git push
+```
+
+The live site updates a minute or two later. `.env` (the GitHub token) is in `.gitignore`: never commit it.
+
+To preview locally (the pages use root-relative paths like `/assets/...`, so `file://` won't work):
+
+```bash
+python3 -m http.server 8000
+# open http://localhost:8000
+```
+
+## Editing other content
+
+- Every piece of text is written twice, side by side: `<span lang="en">Hello</span><span lang="zh-CN">你好</span>`. CSS shows only the active language.
+- Add `class="keep"` to text that should show in both languages (e.g. 王启轩 next to the English name).
+- Page titles and descriptions live in `data-title-en / data-title-zh / data-desc-en / data-desc-zh` on `<html>`.
+- `?lang=zh` or `?lang=en` links straight to a language. Otherwise the site remembers the visitor's choice, or falls back to their browser language.
+- **Numbers** (GitHub stars, users, followers) are written by hand in `index.html` and `cv/index.html`. In Chinese the figures use 万, so update both spans.
+- **CVs:** replace `files/Qixuan_Wang_CV_EN.pdf` or `files/Qixuan_Wang_CV_ZH.pdf` with a file of the same name, then update the date labels in `cv/index.html`.
+- **Social preview:** `assets/img/og.png` is a static 1200×630 image.
+- **Chinese line breaks:** short lines (taglines, item notes, list rows) wrap at punctuation and spaces, never mid-word (see the `word-break: keep-all` rule near the top of `site.css`). So in those lines, join a number to its unit with `&nbsp;` (`2026&nbsp;年`, `1,000&nbsp;人`, `SEI&nbsp;膜`), and write list separators as `&nbsp;· ` so a `·` never starts a line.

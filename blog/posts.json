@@ -1,0 +1,42 @@
+[
+  {
+    "slug": "local-ai-that-learns",
+    "date": "2026-12",
+    "title_en": "A local AI that learns",
+    "title_zh": "越用越懂你的本地 AI",
+    "dek_en": "Why every manufacturer should run its own AI on its own servers, and train it on its own work.",
+    "dek_zh": "每家制造企业都该有一个自己的 AI：部署在本地，越用越懂业务。",
+    "source_en": "From my startup pitch at Shanghai Innovation Institute, December 2026.",
+    "source_zh": "整理自 2026 年 12 月我在上海创智学院的创业路演。"
+  },
+  {
+    "slug": "starting-from-batteries",
+    "date": "2026-10-17",
+    "title_en": "Starting from batteries",
+    "title_zh": "从电池出发",
+    "dek_en": "How AI for Science reaches industry: start with new value, work on site, and sell results, not software.",
+    "dek_zh": "AI for Science 怎么走进产业：从增量切入，驻场共建，卖结果，不卖软件。",
+    "source_en": "Adapted from my talk at the Future Workshop, Shanghai Innovation Institute, October 17, 2026.",
+    "source_zh": "整理自 2026 年 10 月 17 日我在上海创智学院“未来工作坊·第一节”的分享。"
+  },
+  {
+    "slug": "five-convictions-about-ai",
+    "date": "2026-06",
+    "title_en": "Five convictions about AI",
+    "title_zh": "我对 AI 的五个判断",
+    "dek_en": "Inference speed, physical AI, long-horizon agents, vertical AI, and manufacturing.",
+    "dek_zh": "推理速度、物理世界、长程智能体、垂直领域和制造业。",
+    "source_en": "",
+    "source_zh": ""
+  },
+  {
+    "slug": "founder-notes",
+    "date": "2026-06",
+    "title_en": "Founder notes",
+    "title_zh": "创业手记",
+    "dek_en": "From not knowing how to cd into a folder, to a product with 20,000+ users.",
+    "dek_zh": "从不会 cd 进项目目录，到做出一个有两万多用户的产品。",
+    "source_en": "",
+    "source_zh": ""
+  }
+]

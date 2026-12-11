@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Qixuan Wang — Blog</title>
+    <link>https://kevinwang676.github.io/blog/</link>
+    <atom:link href="https://kevinwang676.github.io/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Notes on AI, manufacturing and building companies. 关于 AI、制造业与创业的笔记。</description>
+    <language>en</language>
+    <lastBuildDate>Tue, 01 Dec 2026 09:00:00 +0800</lastBuildDate>
+    <item>
+      <title>A local AI that learns · 越用越懂你的本地 AI</title>
+      <link>https://kevinwang676.github.io/blog/local-ai-that-learns/</link>
+      <guid isPermaLink="true">https://kevinwang676.github.io/blog/local-ai-that-learns/</guid>
+      <pubDate>Tue, 01 Dec 2026 09:00:00 +0800</pubDate>
+      <description>Why every manufacturer should run its own AI on its own servers, and train it on its own work. 每家制造企业都该有一个自己的 AI：部署在本地，越用越懂业务。</description>
+    </item>
+    <item>
+      <title>Starting from batteries · 从电池出发</title>
+      <link>https://kevinwang676.github.io/blog/starting-from-batteries/</link>
+      <guid isPermaLink="true">https://kevinwang676.github.io/blog/starting-from-batteries/</guid>
+      <pubDate>Sat, 17 Oct 2026 09:00:00 +0800</pubDate>
+      <description>How AI for Science reaches industry: start with new value, work on site, and sell results, not software. AI for Science 怎么走进产业：从增量切入，驻场共建，卖结果，不卖软件。</description>
+    </item>
+    <item>
+      <title>Five convictions about AI · 我对 AI 的五个判断</title>
+      <link>https://kevinwang676.github.io/blog/five-convictions-about-ai/</link>
+      <guid isPermaLink="true">https://kevinwang676.github.io/blog/five-convictions-about-ai/</guid>
+      <pubDate>Mon, 01 Jun 2026 09:00:00 +0800</pubDate>
+      <description>Inference speed, physical AI, long-horizon agents, vertical AI, and manufacturing. 推理速度、物理世界、长程智能体、垂直领域和制造业。</description>
+    </item>
+    <item>
+      <title>Founder notes · 创业手记</title>
+      <link>https://kevinwang676.github.io/blog/founder-notes/</link>
+      <guid isPermaLink="true">https://kevinwang676.github.io/blog/founder-notes/</guid>
+      <pubDate>Mon, 01 Jun 2026 09:00:00 +0800</pubDate>
+      <description>From not knowing how to cd into a folder, to a product with 20,000+ users. 从不会 cd 进项目目录，到做出一个有两万多用户的产品。</description>
+    </item>
+  </channel>
+</rss>

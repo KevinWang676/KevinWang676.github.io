@@ -1,2 +1,11 @@
-_site/
+# Secrets: never commit
+.env
+.env.*
 
+# Source photo (the site uses assets/img/avatar-*)
+/qixuanwang.jpg
+
+# macOS / tooling
+.DS_Store
+.claude/
+__pycache__/
