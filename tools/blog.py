@@ -37,7 +37,7 @@ MONTHS_LONG = ["January", "February", "March", "April", "May", "June", "July",
 REQUIRED = ["slug", "date", "title_en", "title_zh", "dek_en", "dek_zh"]
 
 # Pages that carry the shared nav/footer, and which nav item is current on each.
-SHARED_PAGES = {"index.html": None, "blog/index.html": "blog", "cv/index.html": "cv", "404.html": None}
+SHARED_PAGES = {"index.html": "home", "blog/index.html": "blog", "cv/index.html": "cv", "404.html": None}
 
 
 def esc(s):
@@ -118,13 +118,23 @@ def bi(en, zh):
 
 
 # ---------------------------------------------------------------- shared chrome
-def nav(active):
-    cur = lambda k: ' aria-current="page"' if active == k else ""
+# The site mark, as in assets/img/favicon.svg: a 'Q' from Inter ExtraBold (SIL Open Font License)
+# on an Apple-style squircle, in a 32-unit grid. Tile and letter take the theme colours from CSS.
+MARK_TILE = "M32.0 16.0 L31.9 23.6 L31.7 26.0 L31.3 27.7 L30.7 28.9 L29.9 29.9 L28.9 30.7 L27.7 31.3 L26.0 31.7 L23.6 31.9 L16.0 32.0 L8.4 31.9 L6.0 31.7 L4.3 31.3 L3.1 30.7 L2.1 29.9 L1.3 28.9 L0.7 27.7 L0.3 26.0 L0.1 23.6 L0.0 16.0 L0.1 8.4 L0.3 6.0 L0.7 4.3 L1.3 3.1 L2.1 2.1 L3.1 1.3 L4.3 0.7 L6.0 0.3 L8.4 0.1 L16.0 0.0 L23.6 0.1 L26.0 0.3 L27.7 0.7 L28.9 1.3 L29.9 2.1 L30.7 3.1 L31.3 4.3 L31.7 6.0 L31.9 8.4Z"
+MARK_Q = "M14.26 18.51H17.89L19.49 20.54L21.47 22.82L24.71 26.73H20.74L18.61 24.08L17.11 22.26ZM16 25.55Q13.44 25.55 11.39 24.39Q9.34 23.23 8.15 21.05Q6.96 18.87 6.96 15.81Q6.96 12.73 8.15 10.54Q9.34 8.36 11.39 7.2Q13.44 6.05 16 6.05Q18.56 6.05 20.6 7.2Q22.65 8.36 23.84 10.54Q25.04 12.73 25.04 15.81Q25.04 18.88 23.84 21.06Q22.65 23.24 20.6 24.4Q18.56 25.55 16 25.55ZM16 21.57Q17.36 21.57 18.35 20.89Q19.35 20.21 19.9 18.92Q20.44 17.63 20.44 15.81Q20.44 13.98 19.9 12.68Q19.35 11.39 18.35 10.71Q17.36 10.03 16 10.03Q14.65 10.03 13.66 10.71Q12.66 11.39 12.11 12.68Q11.56 13.98 11.56 15.81Q11.56 17.63 12.11 18.92Q12.66 20.21 13.66 20.89Q14.65 21.57 16 21.57Z"
+MARK = (f'<svg class="nav__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">'
+        f'<path class="nav__tile" d="{MARK_TILE}"/><path class="nav__q" d="{MARK_Q}"/></svg>')
+
+
+def nav(active, current="page"):
+    # current="page" on the page itself; "true" inside its section (a blog post under Blog)
+    cur = lambda k: f' aria-current="{current}"' if active == k else ""
     return f"""
   <header class="nav">
     <div class="wrap nav__inner">
-      <a class="nav__name" href="/">{bi("Qixuan Wang", "王启轩")}</a>
+      <a class="nav__name" href="/">{MARK}<span class="nav__text">{bi("Qixuan Wang", "王启轩")}</span></a>
       <nav class="nav__links" aria-label="Primary" data-aria-en="Primary" data-aria-zh="主导航">
+        <a href="/"{cur("home")}>{bi("Home", "主页")}</a>
         <a href="/blog/"{cur("blog")}>{bi("Blog", "博客")}</a>
         <a href="/cv/"{cur("cv")}>{bi("CV", "简历")}</a>
         <span class="nav__sep" aria-hidden="true"></span>
@@ -302,7 +312,7 @@ def post_page(p, prose, pager_html):
 </head>
 <body>
   <a class="skip" href="#main">{bi("Skip to content", "跳到正文")}</a>
-  <!-- nav -->{nav("blog")}<!-- /nav -->
+  <!-- nav -->{nav("blog", "true")}<!-- /nav -->
 
   <main id="main" class="wrap">
     <article class="post">

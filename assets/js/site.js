@@ -83,27 +83,70 @@
 
   /* ---------- Email: clicking an address copies it ----------
      Many visitors have no mail app set up, so a bare mailto: link does nothing.
-     A plain click copies the address and says so; the href stays a real mailto:
+     A plain click copies the address and confirms it in a small bubble right at the
+     link, so the confirmation appears where the visitor is looking. The href stays a real mailto:
      for "Copy Email Address" in the context menu, modifier-clicks and no-JS. */
-  var toast = null;
-  var toastTimer = 0;
+  var tip = null;
+  var tipTimer = 0;
+  var live = document.createElement("div");   // screen readers hear the same message
+  live.className = "vh";
+  live.setAttribute("role", "status");
+  live.setAttribute("aria-live", "polite");
+  document.body.appendChild(live);
 
-  function showToast(message) {
-    if (!toast) {
-      toast = document.createElement("div");
-      toast.className = "toast";
-      toast.setAttribute("role", "status");
-      toast.setAttribute("aria-live", "polite");
-      document.body.appendChild(toast);
-    }
-    toast.textContent = message;
-    // restart the entrance even if a toast is already showing
-    toast.classList.remove("is-on");
-    void toast.offsetWidth;
-    toast.classList.add("is-on");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toast.classList.remove("is-on"); }, 2600);
+  function hideTip() {
+    clearTimeout(tipTimer);
+    if (tip) tip.classList.remove("is-on");
   }
+
+  function showTip(link, point, title, address, ok) {
+    if (!tip) {
+      tip = document.createElement("div");
+      tip.className = "copied";
+      tip.setAttribute("aria-hidden", "true");
+      tip.innerHTML =
+        '<svg class="copied__icon" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10"/>' +
+        '<path class="copied__ok" d="M5.9 10.3l2.7 2.7 5.5-5.9"/><path class="copied__no" d="M10 5.6v5.4M10 14.2v.2"/></svg>' +
+        '<span class="copied__body"><span class="copied__title"></span><span class="copied__addr"></span></span>' +
+        '<span class="copied__arrow"></span>';
+      document.body.appendChild(tip);
+    }
+    tip.querySelector(".copied__title").textContent = title;
+    tip.querySelector(".copied__addr").textContent = address;
+    tip.classList.toggle("is-error", !ok);
+
+    // Anchor to the line of the link that was clicked (a link can wrap onto two lines).
+    var rects = link.getClientRects();
+    var r = rects[0] || link.getBoundingClientRect();
+    for (var i = 0; point && i < rects.length; i++) {
+      if (point.y >= rects[i].top - 2 && point.y <= rects[i].bottom + 2) { r = rects[i]; break; }
+    }
+    tip.classList.remove("is-on", "is-below");
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    var vw = document.documentElement.clientWidth;
+    var gap = 10, edge = 12;
+    var cx = r.left + r.width / 2;
+    var left = Math.max(edge, Math.min(cx - w / 2, vw - edge - w));
+    var below = r.top - h - gap < edge;          // no room above: show it under the link
+    var top = below ? r.bottom + gap : r.top - h - gap;
+    tip.classList.toggle("is-below", below);
+    tip.style.left = Math.round(left + window.pageXOffset) + "px";
+    tip.style.top = Math.round(top + window.pageYOffset) + "px";
+    tip.style.setProperty("--arrow-x", Math.round(Math.max(18, Math.min(cx - left, w - 18))) + "px");
+    void tip.offsetWidth;                          // restart the entrance if it is already showing
+    tip.classList.add("is-on");
+
+    live.textContent = "";
+    setTimeout(function () { live.textContent = title + " " + address; }, 30);
+    clearTimeout(tipTimer);
+    tipTimer = setTimeout(hideTip, ok ? 2400 : 6000);
+  }
+
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") hideTip(); });
+  window.addEventListener("resize", hideTip);
+  document.addEventListener("pointerdown", function (e) {
+    if (tip && !tip.contains(e.target) && !(e.target.closest && e.target.closest('a[href^="mailto:"]'))) hideTip();
+  });
 
   function copyText(text) {
     if (navigator.clipboard && window.isSecureContext) {
@@ -134,11 +177,12 @@
     if (!address) return;
     e.preventDefault();
     var zh = doc.getAttribute("data-lang") === "zh";
+    var point = e.detail ? { x: e.clientX, y: e.clientY } : null;   // null: activated from the keyboard
     copyText(address).then(
-      function () { showToast((zh ? "邮箱已复制：" : "Email copied: ") + address); },
+      function () { showTip(link, point, zh ? "邮箱已复制，可直接粘贴" : "Email copied, ready to paste", address, true); },
       function () {
         // Could not copy: show the address so it can be copied by hand, and fall back to the mail app.
-        showToast(address);
+        showTip(link, point, zh ? "无法自动复制，请手动复制" : "Couldn’t copy automatically", address, false);
         window.location.href = link.href;
       }
     );

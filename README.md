@@ -16,7 +16,8 @@ cv/index.html              Web CV + PDF downloads
 404.html                   Not-found page; also redirects old URLs (/thoughts/, /publications/, /talks/ …)
 assets/css/site.css        All styles; colour tokens at the top, dark theme via html[data-theme="dark"]
 assets/js/site.js          Language and theme toggles
-assets/img/                Photo (jpg + webp, uncropped 3:4), favicons, og.png (1200×630 social preview)
+assets/img/                Photo (jpg + webp, uncropped 3:4), the Q mark (favicon.svg + PNGs), og.png (1200×630 social preview)
+favicon.ico                Q mark at 16/32/48 px, for browsers and readers that ask for /favicon.ico
 files/                     CV PDFs, plus paper.pdf and poster.jpg (old URLs that the CVs link to)
 images/ssrn.png            Kept from the old site for the same reason
 tools/blog.py              Blog builder (Python 3, standard library only)
@@ -79,4 +80,7 @@ python3 -m http.server 8000
 - **Numbers** (GitHub stars, users, followers) are written by hand in `index.html` and `cv/index.html`. In Chinese the figures use 万, so update both spans.
 - **CVs:** replace `files/Qixuan_Wang_CV_EN.pdf` or `files/Qixuan_Wang_CV_ZH.pdf` with a file of the same name, then update the date labels in `cv/index.html`.
 - **Social preview:** `assets/img/og.png` is a static 1200×630 image.
+- **The mark:** a “Q” from Inter ExtraBold (SIL Open Font License) on an Apple-style squircle. `assets/img/favicon.svg` is the master; it turns into a light tile in dark browser themes. The same shape is inlined in the nav (in `tools/blog.py`), where it takes the site’s own light/dark colours. On phones too narrow for the name, the nav shows the mark alone (English below 410px, Chinese below 356px).
+- **Navigation:** Home · Blog · CV on every page; the current page is in bold.
+- **Email links:** a click copies the address and confirms it in a small bubble right at the link (`assets/js/site.js`). Right-click, modifier-clicks and no-JS still get a normal `mailto:` link.
 - **Chinese line breaks:** short lines (taglines, item notes, list rows) wrap at punctuation and spaces, never mid-word (see the `word-break: keep-all` rule near the top of `site.css`). So in those lines, join a number to its unit with `&nbsp;` (`2026&nbsp;年`, `1,000&nbsp;人`, `SEI&nbsp;膜`), and write list separators as `&nbsp;· ` so a `·` never starts a line.
