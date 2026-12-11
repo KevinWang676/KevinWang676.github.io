@@ -303,7 +303,7 @@ html[data-lang="zh"] .prose .pull { letter-spacing: 0; line-height: 1.7; }
 .entry__top { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; }
 .entry h3 { font-size: 16px; line-height: 1.45; font-weight: 600; letter-spacing: -.008em; }
 .entry .when { font-size: 14px; color: var(--ink-3); white-space: nowrap; font-variant-numeric: tabular-nums; }
-.entry .sub { margin-top: 1px; font-size: 15px; color: var(--ink-3); }
+.entry .sub { margin-top: 1px; font-size: 15px; color: var(--ink-3); text-wrap: pretty; }
 .entry ul { margin-top: 8px; padding-left: 1.1em; list-style: disc; font-size: 15px; line-height: 1.65; color: var(--ink-2); }
 .entry li + li { margin-top: 4px; }
 .entry li::marker { color: var(--ink-4); }
