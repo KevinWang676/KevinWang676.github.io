@@ -37,7 +37,8 @@ MONTHS_LONG = ["January", "February", "March", "April", "May", "June", "July",
 REQUIRED = ["slug", "date", "title_en", "title_zh", "dek_en", "dek_zh"]
 
 # Pages that carry the shared nav/footer, and which nav item is current on each.
-SHARED_PAGES = {"index.html": "home", "blog/index.html": "blog", "cv/index.html": "cv", "404.html": None}
+SHARED_PAGES = {"index.html": "home", "blog/index.html": "blog", "principles/index.html": "principles",
+                "cv/index.html": "cv", "404.html": None}
 
 
 def esc(s):
@@ -136,14 +137,17 @@ def nav(active, current="page"):
       <nav class="nav__links" aria-label="Primary" data-aria-en="Primary" data-aria-zh="主导航">
         <a href="/"{cur("home")}>{bi("Home", "主页")}</a>
         <a href="/blog/"{cur("blog")}>{bi("Blog", "博客")}</a>
+        <a href="/principles/"{cur("principles")}>{bi("Principles", "原则")}</a>
         <a href="/cv/"{cur("cv")}>{bi("CV", "简历")}</a>
+      </nav>
+      <div class="nav__tools">
         <span class="nav__sep" aria-hidden="true"></span>
         <button class="tool tool--lang" type="button" data-action="lang" data-aria-en="切换到中文" data-aria-zh="Switch to English" aria-label="切换到中文">{bi("中文", "EN")}</button>
         <button class="tool tool--theme" type="button" data-action="theme" data-aria-en="Switch between light and dark" data-aria-zh="切换浅色 / 深色模式" aria-label="Switch between light and dark">
           <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 14.6A8.4 8.4 0 0 1 9.4 3.6a8.4 8.4 0 1 0 11 11Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
           <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
         </button>
-      </nav>
+      </div>
     </div>
   </header>
   """
@@ -379,7 +383,7 @@ def feed(posts):
 
 def sitemap(posts):
     today = datetime.date.today().isoformat()
-    urls = [("/", today), ("/blog/", iso_date(posts[0]) if posts else today), ("/cv/", today)]
+    urls = [("/", today), ("/blog/", iso_date(posts[0]) if posts else today), ("/principles/", today), ("/cv/", today)]
     urls += [(f"/blog/{p['slug']}/", iso_date(p)) for p in posts]
     body = "\n".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{d}</lastmod></url>" for u, d in urls)
     return f"""<?xml version="1.0" encoding="UTF-8"?>

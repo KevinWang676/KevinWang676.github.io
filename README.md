@@ -11,6 +11,7 @@ index.html                 Home: intro · Focus (To B / To C) · Blog · Talks &
 blog/index.html            All posts, grouped by year
 blog/<slug>/index.html     One page per post
 blog/posts.json            Post list: the single source of truth for titles, dates and summaries
+principles/index.html      Principles: one numbered row each
 blog/feed.xml              RSS (generated)
 cv/index.html              Web CV + PDF downloads
 404.html                   Not-found page; also redirects old URLs (/thoughts/, /publications/, /talks/ …)
@@ -49,6 +50,10 @@ This adds an entry to `blog/posts.json` and creates `blog/my-post-slug/index.htm
 
 The build rewrites everything around the text: the post page itself, older/newer links, the lists on the home page ("Latest post" plus the latest five) and on `/blog/`, the RSS feed, the sitemap, and the shared nav and footer on every page. Edit the nav and footer in `tools/blog.py`, not by hand. Running the build twice changes nothing.
 
+## Adding a principle
+
+In `principles/index.html`, copy one `<li>` inside `<ol class="principles">` and edit it: the principle itself in `<h2>`, one sentence on what it means in `<p>`, each in English and Chinese. In English the Chinese original stays next to the title (`class="keep"`). The numbers (01, 02, …) update by themselves. Then change the “Updated …” line at the top of the page.
+
 ## Deploy (GitHub Pages)
 
 This folder is the git clone of `KevinWang676/KevinWang676.github.io` (branch `master`). GitHub Pages serves the root of `master` as-is (`.nojekyll` turns Jekyll off), at https://kevinwang676.github.io/.
@@ -80,7 +85,7 @@ python3 -m http.server 8000
 - **Numbers** (GitHub stars, users, followers) are written by hand in `index.html` and `cv/index.html`. In Chinese the figures use 万, so update both spans.
 - **CVs:** replace `files/Qixuan_Wang_CV_EN.pdf` or `files/Qixuan_Wang_CV_ZH.pdf` with a file of the same name, then update the date labels in `cv/index.html`.
 - **Social preview:** `assets/img/og.png` is a static 1200×630 image.
-- **The mark:** a “Q” from Inter ExtraBold (SIL Open Font License) on an Apple-style squircle. `assets/img/favicon.svg` is the master; it turns into a light tile in dark browser themes. The same shape is inlined in the nav (in `tools/blog.py`), where it takes the site’s own light/dark colours. On phones too narrow for the name, the nav shows the mark alone (English below 410px, Chinese below 356px).
-- **Navigation:** Home · Blog · CV on every page; the current page is in bold.
+- **The mark:** a “Q” from Inter ExtraBold (SIL Open Font License) on an Apple-style squircle. `assets/img/favicon.svg` is the master; it turns into a light tile in dark browser themes. The same shape is inlined in the nav (in `tools/blog.py`), where it takes the site’s own light/dark colours.
+- **Navigation:** Home · Blog · Principles · CV on every page; the current page is in bold. On phones (below 600px) the nav takes two rows: name and toggles on top, the four pages below.
 - **Email links:** a click copies the address and confirms it in a small bubble right at the link (`assets/js/site.js`). Right-click, modifier-clicks and no-JS still get a normal `mailto:` link.
 - **Chinese line breaks:** short lines (taglines, item notes, list rows) wrap at punctuation and spaces, never mid-word (see the `word-break: keep-all` rule near the top of `site.css`). So in those lines, join a number to its unit with `&nbsp;` (`2026&nbsp;年`, `1,000&nbsp;人`, `SEI&nbsp;膜`), and write list separators as `&nbsp;· ` so a `·` never starts a line.
