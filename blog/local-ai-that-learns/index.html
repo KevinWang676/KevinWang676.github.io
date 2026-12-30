@@ -71,14 +71,34 @@
   </header>
   <!-- /nav -->
 
-  <main id="main" class="wrap">
-    <article class="post">
-      <aside class="post__aside">
-        <a href="/blog/"><span lang="en">← All posts</span><span lang="zh-CN">← 全部文章</span></a>
-        <p class="date"><time datetime="2026-12"><span lang="en">December 2026</span><span lang="zh-CN">2026 年 12 月</span></time></p>
-      </aside>
-      <div class="post__main">
+  <div class="wrap frame">
+    <aside class="side"><!-- side -->
+      <picture>
+        <source type="image/webp" srcset="/assets/img/photo-320.webp 320w, /assets/img/photo-640.webp 640w" sizes="152px">
+        <img class="avatar" src="/assets/img/photo-640.jpg" srcset="/assets/img/photo-320.jpg 320w, /assets/img/photo-640.jpg 640w" sizes="152px" width="152" height="203"
+          alt="Portrait of Qixuan Wang" data-alt-en="Portrait of Qixuan Wang" data-alt-zh="王启轩的照片">
+      </picture>
+      <p class="name"><span lang="en">Qixuan Wang<span class="keep" lang="zh-CN">王启轩</span></span><span lang="zh-CN">王启轩<span class="keep" lang="en">Qixuan Wang</span></span></p>
+      <p class="lead">
+        <span lang="en">I build AI that creates value: it helps factories cut costs and work more efficiently, and gives users better AI services.</span>
+        <span lang="zh-CN"><span class="nw">做有价值的 AI：</span><span class="nw">帮工厂降本增效，</span><span class="nw">为用户创造更好的 AI 服务。</span></span>
+      </p>
+      <p class="bio">
+        <span lang="en">Ph.D. student at Shanghai Innovation Institute and Shanghai Jiao Tong University. Founder of DoingDream (<span class="nw">书梦AI</span>). Previously at Northwestern (M.S., AI), Duke Kunshan and Duke (B.S., applied math), and Xiaomi.</span>
+        <span lang="zh-CN">上海创智学院&nbsp;×&nbsp;上海交通大学联合培养博士生，书梦&nbsp;AI&nbsp;创始人。本科在昆山杜克大学和杜克大学学应用数学，硕士在美国西北大学读人工智能，曾在小米实习。</span>
+      </p>
+      <p class="links">
+        <a href="mailto:qixuanwang@sjtu.edu.cn">qixuanwang@sjtu.edu.cn</a>
+        <a href="https://github.com/KevinWang676">GitHub</a>
+        <a href="https://space.bilibili.com/501495851"><span lang="en">Bilibili</span><span lang="zh-CN">B 站</span></a>
+        <a href="https://www.linkedin.com/in/qixuan-wang-91504632b/">LinkedIn</a>
+        <a href="https://huggingface.co/kevinwang676">Hugging Face</a>
+      </p>
+    <!-- /side --></aside>
+    <main id="main">
+      <article class="post">
         <header>
+          <p class="post__meta"><a href="/blog/"><span lang="en">← All posts</span><span lang="zh-CN">← 全部文章</span></a><time datetime="2026-12"><span lang="en">December 2026</span><span lang="zh-CN">2026 年 12 月</span></time></p>
           <h1 class="post__title"><span lang="en">A local AI that learns</span><span lang="zh-CN">越用越懂你的本地 AI</span></h1>
           <p class="post__dek"><span lang="en">Why every manufacturer should run its own AI on its own servers, and train it on its own work.</span><span lang="zh-CN">每家制造企业都该有一个自己的 AI：部署在本地，越用越懂业务。</span></p>
           <p class="post__source"><span lang="en">From my startup pitch at Shanghai Innovation Institute, December 2026.</span><span lang="zh-CN">整理自 2026 年 12 月我在上海创智学院的创业路演。</span></p>
@@ -116,9 +136,9 @@
         <nav class="pager" aria-label="More posts" data-aria-en="More posts" data-aria-zh="更多文章">
           <a class="older" href="/blog/starting-from-batteries/"><small><span lang="en">← Older</span><span lang="zh-CN">← 上一篇</span></small><span class="t"><span lang="en">Starting from batteries</span><span lang="zh-CN">从电池出发</span></span></a>
         </nav>
-      </div>
-    </article>
-  </main>
+      </article>
+    </main>
+  </div>
   <!-- footer -->
   <footer class="footer">
     <div class="wrap footer__inner">

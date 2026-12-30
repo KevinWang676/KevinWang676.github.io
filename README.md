@@ -2,16 +2,16 @@
 
 Personal site of Qixuan Wang (王启轩). It is bilingual (English / 中文), with light and dark themes. It is a plain static site: no framework and no external requests, so it loads fast from mainland China too.
 
-The design is deliberately quiet. Each page is a column of labels on the left with content on the right, so everything that matters fits on one or two screens. There are no animations and no decoration.
+The design is deliberately quiet and dense. Every page shares one frame: who this is on the left (photo, one line, bio, links), always in view, and the content on the right in small type and short rows. There are no animations and no decoration.
 
 ## Structure
 
 ```
-index.html                 Home: intro · Focus (To B / To C) · Blog · Talks & press · Background
-blog/index.html            All posts, grouped by year
+index.html                 Home: Focus (To B / To C) · Blog · Talks & press · Background
+blog/index.html            All posts
 blog/<slug>/index.html     One page per post
 blog/posts.json            Post list: the single source of truth for titles, dates and summaries
-principles/index.html      Principles: one numbered row each
+principles/index.html      Principles: a numbered list
 blog/feed.xml              RSS (generated)
 cv/index.html              Web CV + PDF downloads
 404.html                   Not-found page; also redirects old URLs (/thoughts/, /publications/, /talks/ …)
@@ -48,11 +48,11 @@ This adds an entry to `blog/posts.json` and creates `blog/my-post-slug/index.htm
 
 3. Run `python3 tools/blog.py`.
 
-The build rewrites everything around the text: the post page itself, older/newer links, the lists on the home page ("Latest post" plus the latest five) and on `/blog/`, the RSS feed, the sitemap, and the shared nav and footer on every page. Edit the nav and footer in `tools/blog.py`, not by hand. Running the build twice changes nothing.
+The build rewrites everything around the text: the post page itself, older/newer links, the lists on the home page (the latest five) and on `/blog/`, the RSS feed, the sitemap, and the shared nav, left column and footer on every page. Edit those three in `tools/blog.py` (`nav`, `side`, `FOOTER`), not by hand. Running the build twice changes nothing.
 
 ## Adding a principle
 
-In `principles/index.html`, copy one `<li>` inside `<ol class="principles">` and change the `<h2>`, in English and Chinese. In English the Chinese original stays next to the title (`class="keep"`). The numbers (01, 02, …) update by themselves.
+In `principles/index.html`, copy one `<li>` inside `<ol class="principles">` and change the text, in English and Chinese. In English the Chinese original stays next to the title (`class="keep"`). The numbers update by themselves.
 
 ## Deploy (GitHub Pages)
 
@@ -61,7 +61,7 @@ This folder is the git clone of `KevinWang676/KevinWang676.github.io` (branch `m
 To publish a change:
 
 ```bash
-python3 tools/blog.py          # only if you touched the blog, nav or footer
+python3 tools/blog.py          # only if you touched the blog, nav, left column or footer
 git add -A
 git commit -m "Describe the change"
 git push
@@ -87,5 +87,6 @@ python3 -m http.server 8000
 - **Social preview:** `assets/img/og.png` is a static 1200×630 image.
 - **The mark:** a “Q” from Inter ExtraBold (SIL Open Font License) on an Apple-style squircle. `assets/img/favicon.svg` is the master; it turns into a light tile in dark browser themes. The same shape is inlined in the nav (in `tools/blog.py`), where it takes the site’s own light/dark colours.
 - **Navigation:** Home · Blog · Principles · CV on every page; the current page is in bold. On phones (below 600px) the nav takes two rows: name and toggles on top, the four pages below.
+- **Left column:** stays in view while the page scrolls. Below 760px only the home page shows it, as a compact profile at the top; other pages go straight to their content.
 - **Email links:** a click copies the address and confirms it in a small bubble right at the link (`assets/js/site.js`). Right-click, modifier-clicks and no-JS still get a normal `mailto:` link.
 - **Chinese line breaks:** short lines (taglines, item notes, list rows) wrap at punctuation and spaces, never mid-word (see the `word-break: keep-all` rule near the top of `site.css`). So in those lines, join a number to its unit with `&nbsp;` (`2026&nbsp;年`, `1,000&nbsp;人`, `SEI&nbsp;膜`), and write list separators as `&nbsp;· ` so a `·` never starts a line.

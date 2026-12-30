@@ -11,11 +11,12 @@ Source of truth
 
 What a rebuild writes
   every post page (head, title, date, older/newer links)
-  index.html                      the latest posts, between <!-- posts:home --> and <!-- posts:latest --> markers
-  blog/index.html                 all posts grouped by year, between <!-- posts:all --> markers
+  index.html                      the latest posts, between <!-- posts:home --> markers
+  blog/index.html                 all posts, between <!-- posts:all --> markers
   blog/feed.xml                   RSS 2.0
   sitemap.xml
-  the shared navigation and footer in every page, between <!-- nav --> and <!-- footer --> markers
+  the shared navigation, left column and footer in every page, between <!-- nav -->, <!-- side -->
+                                  and <!-- footer --> markers
 """
 import datetime
 import email.utils
@@ -153,6 +154,35 @@ def nav(active, current="page"):
   """
 
 
+def side(home=False):
+    # Who this is: the left column of every page. On phones only the home page shows it.
+    # The name is the page's h1 on the home page, plain text elsewhere.
+    tag = 'h1 class="name" id="name"' if home else 'p class="name"'
+    return f"""
+      <picture>
+        <source type="image/webp" srcset="/assets/img/photo-320.webp 320w, /assets/img/photo-640.webp 640w" sizes="152px">
+        <img class="avatar" src="/assets/img/photo-640.jpg" srcset="/assets/img/photo-320.jpg 320w, /assets/img/photo-640.jpg 640w" sizes="152px" width="152" height="203"
+          alt="Portrait of Qixuan Wang" data-alt-en="Portrait of Qixuan Wang" data-alt-zh="王启轩的照片">
+      </picture>
+      <{tag}><span lang="en">Qixuan Wang<span class="keep" lang="zh-CN">王启轩</span></span><span lang="zh-CN">王启轩<span class="keep" lang="en">Qixuan Wang</span></span></{tag.split()[0]}>
+      <p class="lead">
+        <span lang="en">I build AI that creates value: it helps factories cut costs and work more efficiently, and gives users better AI services.</span>
+        <span lang="zh-CN"><span class="nw">做有价值的 AI：</span><span class="nw">帮工厂降本增效，</span><span class="nw">为用户创造更好的 AI 服务。</span></span>
+      </p>
+      <p class="bio">
+        <span lang="en">Ph.D. student at Shanghai Innovation Institute and Shanghai Jiao Tong University. Founder of DoingDream (<span class="nw">书梦AI</span>). Previously at Northwestern (M.S., AI), Duke Kunshan and Duke (B.S., applied math), and Xiaomi.</span>
+        <span lang="zh-CN">上海创智学院&nbsp;×&nbsp;上海交通大学联合培养博士生，书梦&nbsp;AI&nbsp;创始人。本科在昆山杜克大学和杜克大学学应用数学，硕士在美国西北大学读人工智能，曾在小米实习。</span>
+      </p>
+      <p class="links">
+        <a href="mailto:qixuanwang@sjtu.edu.cn">qixuanwang@sjtu.edu.cn</a>
+        <a href="https://github.com/KevinWang676">GitHub</a>
+        <a href="https://space.bilibili.com/501495851">{bi("Bilibili", "B 站")}</a>
+        <a href="https://www.linkedin.com/in/qixuan-wang-91504632b/">LinkedIn</a>
+        <a href="https://huggingface.co/kevinwang676">Hugging Face</a>
+      </p>
+    """
+
+
 FOOTER = f"""
   <footer class="footer">
     <div class="wrap footer__inner">
@@ -195,51 +225,16 @@ HEAD_TAIL = """  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg
 
 
 # ---------------------------------------------------------------- lists
-def home_items(posts):
+def post_rows(posts):
     rows = []
-    for p in posts[:HOME_LIMIT]:
+    for p in posts:
         rows.append(f"""
           <li>
             <time class="when" datetime="{iso_month(p)}">{bi(en_month(p), zh_month(p))}</time>
             <div><a class="t" href="/blog/{p['slug']}/">{bi(esc(p['title_en']), esc(p['title_zh']))}</a>
               <span class="m">{bi(esc(p['dek_en']), esc(p['dek_zh']))}</span></div>
           </li>""")
-    return "".join(rows) + "\n          "
-
-
-def latest_line(posts):
-    if not posts:
-        return ""
-    p = posts[0]
-    return (f'<span class="tag">{bi("Latest post", "最新文章")}</span>'
-            f'<a href="/blog/{p["slug"]}/">{bi(esc(p["title_en"]), esc(p["title_zh"]))}</a>')
-
-
-def index_sections(posts):
-    years = []
-    for p in posts:
-        y = parse_date(p["date"])[0]
-        if not years or years[-1][0] != y:
-            years.append((y, []))
-        years[-1][1].append(p)
-    out = []
-    for y, ps in years:
-        rows = []
-        for p in ps:
-            m = parse_date(p["date"])[1]
-            rows.append(f"""
-          <li>
-            <time class="when" datetime="{iso_month(p)}">{bi(MONTHS[m - 1], f"{m} 月")}</time>
-            <div><a class="t" href="/blog/{p['slug']}/">{bi(esc(p['title_en']), esc(p['title_zh']))}</a>
-              <span class="m">{bi(esc(p['dek_en']), esc(p['dek_zh']))}</span></div>
-          </li>""")
-        out.append(f"""
-    <section class="row" aria-labelledby="y{y}">
-      <h2 class="label" id="y{y}">{y}</h2>
-      <ol class="ledger ledger--posts ledger--months">{"".join(rows)}
-      </ol>
-    </section>""")
-    return "".join(out) + "\n    "
+    return "".join(rows) + "\n        "
 
 
 # ---------------------------------------------------------------- post pages
@@ -318,14 +313,12 @@ def post_page(p, prose, pager_html):
   <a class="skip" href="#main">{bi("Skip to content", "跳到正文")}</a>
   <!-- nav -->{nav("blog", "true")}<!-- /nav -->
 
-  <main id="main" class="wrap">
-    <article class="post">
-      <aside class="post__aside">
-        <a href="/blog/">{bi("← All posts", "← 全部文章")}</a>
-        <p class="date"><time datetime="{esc(p['date'])}">{bi(en_full(p), zh_full(p))}</time></p>
-      </aside>
-      <div class="post__main">
+  <div class="wrap frame">
+    <aside class="side"><!-- side -->{side()}<!-- /side --></aside>
+    <main id="main">
+      <article class="post">
         <header>
+          <p class="post__meta"><a href="/blog/">{bi("← All posts", "← 全部文章")}</a><time datetime="{esc(p['date'])}">{bi(en_full(p), zh_full(p))}</time></p>
           <h1 class="post__title">{bi(esc(p['title_en']), esc(p['title_zh']))}</h1>
           <p class="post__dek">{bi(esc(p['dek_en']), esc(p['dek_zh']))}</p>{source}
         </header>
@@ -335,9 +328,9 @@ def post_page(p, prose, pager_html):
         </div>
 
         <nav class="pager" aria-label="More posts" data-aria-en="More posts" data-aria-zh="更多文章">{pager_html}</nav>
-      </div>
-    </article>
-  </main>
+      </article>
+    </main>
+  </div>
   <!-- footer -->{FOOTER}<!-- /footer -->
   <script src="/assets/js/site.js" defer></script>
 </body>
@@ -413,8 +406,8 @@ def build():
 
     # Generated lists, plus the shared nav and footer, in the hand-written pages
     lists = {
-        "index.html": [("posts:latest", latest_line(posts)), ("posts:home", home_items(posts))],
-        "blog/index.html": [("posts:all", index_sections(posts))],
+        "index.html": [("posts:home", post_rows(posts[:HOME_LIMIT]))],
+        "blog/index.html": [("posts:all", post_rows(posts))],
     }
     for rel, active in SHARED_PAGES.items():
         path = ROOT / rel
@@ -423,6 +416,8 @@ def build():
             text = replace_between(text, name, content, path)
         text = replace_between(text, "nav", nav(active), path)
         text = replace_between(text, "footer", FOOTER, path)
+        if "<!-- side -->" in text:
+            text = replace_between(text, "side", side(home=active == "home"), path)
         write(path, text)
 
     write(ROOT / "blog" / "feed.xml", feed(posts))

@@ -100,41 +100,35 @@
   </header>
   <!-- /nav -->
 
-  <main id="main" class="wrap">
+  <main id="main" class="wrap frame">
+    <header class="side side--home"><!-- side -->
+      <picture>
+        <source type="image/webp" srcset="/assets/img/photo-320.webp 320w, /assets/img/photo-640.webp 640w" sizes="152px">
+        <img class="avatar" src="/assets/img/photo-640.jpg" srcset="/assets/img/photo-320.jpg 320w, /assets/img/photo-640.jpg 640w" sizes="152px" width="152" height="203"
+          alt="Portrait of Qixuan Wang" data-alt-en="Portrait of Qixuan Wang" data-alt-zh="王启轩的照片">
+      </picture>
+      <h1 class="name" id="name"><span lang="en">Qixuan Wang<span class="keep" lang="zh-CN">王启轩</span></span><span lang="zh-CN">王启轩<span class="keep" lang="en">Qixuan Wang</span></span></h1>
+      <p class="lead">
+        <span lang="en">I build AI that creates value: it helps factories cut costs and work more efficiently, and gives users better AI services.</span>
+        <span lang="zh-CN"><span class="nw">做有价值的 AI：</span><span class="nw">帮工厂降本增效，</span><span class="nw">为用户创造更好的 AI 服务。</span></span>
+      </p>
+      <p class="bio">
+        <span lang="en">Ph.D. student at Shanghai Innovation Institute and Shanghai Jiao Tong University. Founder of DoingDream (<span class="nw">书梦AI</span>). Previously at Northwestern (M.S., AI), Duke Kunshan and Duke (B.S., applied math), and Xiaomi.</span>
+        <span lang="zh-CN">上海创智学院&nbsp;×&nbsp;上海交通大学联合培养博士生，书梦&nbsp;AI&nbsp;创始人。本科在昆山杜克大学和杜克大学学应用数学，硕士在美国西北大学读人工智能，曾在小米实习。</span>
+      </p>
+      <p class="links">
+        <a href="mailto:qixuanwang@sjtu.edu.cn">qixuanwang@sjtu.edu.cn</a>
+        <a href="https://github.com/KevinWang676">GitHub</a>
+        <a href="https://space.bilibili.com/501495851"><span lang="en">Bilibili</span><span lang="zh-CN">B 站</span></a>
+        <a href="https://www.linkedin.com/in/qixuan-wang-91504632b/">LinkedIn</a>
+        <a href="https://huggingface.co/kevinwang676">Hugging Face</a>
+      </p>
+    <!-- /side --></header>
 
-    <!-- Intro -->
-    <section class="row row--first intro" aria-labelledby="name">
-      <div>
-        <picture>
-          <source type="image/webp" srcset="/assets/img/photo-320.webp 320w, /assets/img/photo-640.webp 640w" sizes="(max-width: 960px) 120px, 152px">
-          <img class="avatar" src="/assets/img/photo-640.jpg" srcset="/assets/img/photo-320.jpg 320w, /assets/img/photo-640.jpg 640w" sizes="(max-width: 960px) 120px, 152px" width="152" height="203"
-            alt="Portrait of Qixuan Wang" data-alt-en="Portrait of Qixuan Wang" data-alt-zh="王启轩的照片">
-        </picture>
-      </div>
-      <div>
-        <h1 class="name" id="name"><span lang="en">Qixuan Wang<span class="keep" lang="zh-CN">王启轩</span></span><span lang="zh-CN">王启轩<span class="keep" lang="en">Qixuan Wang</span></span></h1>
-        <p class="lead">
-          <span lang="en">I build AI that creates value: it helps factories cut costs and work more efficiently, and gives users better AI services.</span>
-          <span lang="zh-CN"><span class="nw">做有价值的 AI：</span><span class="nw">帮工厂降本增效，</span><span class="nw">为用户创造更好的 AI 服务。</span></span>
-        </p>
-        <p class="bio">
-          <span lang="en">Ph.D. student at Shanghai Innovation Institute and Shanghai Jiao Tong University. Founder of DoingDream (<span class="nw">书梦AI</span>). Previously at Northwestern (M.S., AI), Duke Kunshan and Duke (B.S., applied math), and Xiaomi.</span>
-          <span lang="zh-CN">上海创智学院&nbsp;×&nbsp;上海交通大学联合培养博士生，书梦&nbsp;AI&nbsp;创始人。本科在昆山杜克大学和杜克大学学应用数学，硕士在美国西北大学读人工智能，曾在小米实习。</span>
-        </p>
-        <p class="links">
-          <a href="mailto:qixuanwang@sjtu.edu.cn"><span lang="en">Email</span><span lang="zh-CN">邮箱</span></a>
-          <a href="https://github.com/KevinWang676">GitHub</a>
-          <a href="https://space.bilibili.com/501495851"><span lang="en">Bilibili</span><span lang="zh-CN">B 站</span></a>
-          <a href="https://www.linkedin.com/in/qixuan-wang-91504632b/">LinkedIn</a>
-          <a href="https://huggingface.co/kevinwang676">Hugging Face</a>
-        </p>
-        <p class="latest"><!-- posts:latest --><span class="tag"><span lang="en">Latest post</span><span lang="zh-CN">最新文章</span></span><a href="/blog/local-ai-that-learns/"><span lang="en">A local AI that learns</span><span lang="zh-CN">越用越懂你的本地 AI</span></a><!-- /posts:latest --></p>
-      </div>
-    </section>
-
+    <div>
     <!-- Focus -->
-    <section class="row" id="focus" aria-labelledby="focus-label">
-      <h2 class="label" id="focus-label"><span lang="en">Focus</span><span lang="zh-CN">方向</span></h2>
+    <section class="sec" id="focus" aria-labelledby="focus-label">
+      <div class="sec__h"><h2 id="focus-label"><span lang="en">Focus</span><span lang="zh-CN">方向</span></h2></div>
       <div class="focus">
 
         <article aria-labelledby="tob">
@@ -195,8 +189,13 @@
     </section>
 
     <!-- Blog -->
-    <section class="row" id="blog" aria-labelledby="blog-label">
-      <h2 class="label" id="blog-label"><a href="/blog/"><span lang="en">Blog</span><span lang="zh-CN">博客</span></a></h2>
+    <section class="sec" id="blog" aria-labelledby="blog-label">
+      <div class="sec__h"><h2 id="blog-label"><a href="/blog/"><span lang="en">Blog</span><span lang="zh-CN">博客</span></a></h2>
+        <p>
+          <a href="/blog/"><span lang="en">All posts</span><span lang="zh-CN">全部文章</span></a>
+          <a href="/blog/feed.xml">RSS</a>
+        </p>
+      </div>
       <div>
         <ol class="ledger ledger--posts"><!-- posts:home -->
           <li>
@@ -219,17 +218,13 @@
             <div><a class="t" href="/blog/founder-notes/"><span lang="en">Founder notes</span><span lang="zh-CN">创业手记</span></a>
               <span class="m"><span lang="en">From not knowing how to cd into a folder, to a product with 20,000+ users.</span><span lang="zh-CN">从不会 cd 进项目目录，到做出一个有两万多用户的产品。</span></span></div>
           </li>
-          <!-- /posts:home --></ol>
-        <p class="more">
-          <a href="/blog/"><span lang="en">All posts</span><span lang="zh-CN">全部文章</span></a>
-          <a href="/blog/feed.xml">RSS</a>
-        </p>
+        <!-- /posts:home --></ol>
       </div>
     </section>
 
     <!-- Talks & press -->
-    <section class="row" id="talks" aria-labelledby="talks-label">
-      <h2 class="label" id="talks-label"><span lang="en">Talks &amp; press</span><span lang="zh-CN">演讲与媒体</span></h2>
+    <section class="sec" id="talks" aria-labelledby="talks-label">
+      <div class="sec__h"><h2 id="talks-label"><span lang="en">Talks &amp; press</span><span lang="zh-CN">演讲与媒体</span></h2></div>
       <ol class="ledger">
         <li>
           <span class="when"><span lang="en">Dec 2026</span><span lang="zh-CN">2026.12</span></span>
@@ -257,8 +252,14 @@
     </section>
 
     <!-- Background -->
-    <section class="row" id="background" aria-labelledby="bg-label">
-      <h2 class="label" id="bg-label"><span lang="en">Background</span><span lang="zh-CN">经历</span></h2>
+    <section class="sec" id="background" aria-labelledby="bg-label">
+      <div class="sec__h"><h2 id="bg-label"><span lang="en">Background</span><span lang="zh-CN">经历</span></h2>
+        <p>
+          <a href="/cv/"><span lang="en">Full CV</span><span lang="zh-CN">完整简历</span></a>
+          <a href="/files/Qixuan_Wang_CV_ZH.pdf"><span lang="en">PDF, Chinese</span><span lang="zh-CN">中文 PDF</span></a>
+          <a href="/files/Qixuan_Wang_CV_EN.pdf"><span lang="en">PDF, English</span><span lang="zh-CN">英文 PDF</span></a>
+        </p>
+      </div>
       <div>
         <ol class="ledger ledger--plain">
           <li>
@@ -290,13 +291,9 @@
             <div class="t"><span lang="en">B.S., Applied Mathematics &amp; Computational Sciences&nbsp;<span class="org">· Duke Kunshan University; Duke University, 2023</span></span><span lang="zh-CN">应用数学与计算科学学士&nbsp;<span class="org">· 昆山杜克大学；2023&nbsp;年在杜克大学学习一学期</span></span></div>
           </li>
         </ol>
-        <p class="more">
-          <a href="/cv/"><span lang="en">Full CV</span><span lang="zh-CN">完整简历</span></a>
-          <a href="/files/Qixuan_Wang_CV_ZH.pdf"><span lang="en">PDF, Chinese</span><span lang="zh-CN">中文 PDF</span></a>
-          <a href="/files/Qixuan_Wang_CV_EN.pdf"><span lang="en">PDF, English</span><span lang="zh-CN">英文 PDF</span></a>
-        </p>
       </div>
     </section>
+    </div>
 
   </main>
   <!-- footer -->
