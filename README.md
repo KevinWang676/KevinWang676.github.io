@@ -52,7 +52,7 @@ The build rewrites everything around the text: the post page itself, older/newer
 
 ## Adding a principle
 
-In `principles/index.html`, copy one `<li>` inside `<ol class="principles">` and edit it: the principle itself in `<h2>`, one sentence on what it means in `<p>`, each in English and Chinese. In English the Chinese original stays next to the title (`class="keep"`). The numbers (01, 02, …) update by themselves. Then change the “Updated …” line at the top of the page.
+In `principles/index.html`, copy one `<li>` inside `<ol class="principles">` and change the `<h2>`, in English and Chinese. In English the Chinese original stays next to the title (`class="keep"`). The numbers (01, 02, …) update by themselves.
 
 ## Deploy (GitHub Pages)
 
