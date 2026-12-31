@@ -87,6 +87,8 @@ python3 -m http.server 8000
 - **Social preview:** `assets/img/og.png` is a static 1200×630 image.
 - **The mark:** a “Q” from Inter ExtraBold (SIL Open Font License) on an Apple-style squircle. `assets/img/favicon.svg` is the master; it turns into a light tile in dark browser themes. The same shape is inlined in the nav (in `tools/blog.py`), where it takes the site’s own light/dark colours.
 - **Navigation:** Home · Blog · Principles · CV on every page; the current page is in bold. On phones (below 600px) the nav takes two rows: name and toggles on top, the four pages below.
+- **Type sizes:** eight steps, `--f1` to `--f8` at the top of `site.css`. Use one of those; don't add sizes in between.
+- **Links:** underlined wherever links and plain text mix, so it is always clear what can be clicked.
 - **Left column:** stays in view while the page scrolls. Below 760px only the home page shows it, as a compact profile at the top; other pages go straight to their content.
 - **Email links:** a click copies the address and confirms it in a small bubble right at the link (`assets/js/site.js`). Right-click, modifier-clicks and no-JS still get a normal `mailto:` link.
 - **Chinese line breaks:** short lines (taglines, item notes, list rows) wrap at punctuation and spaces, never mid-word (see the `word-break: keep-all` rule near the top of `site.css`). So in those lines, join a number to its unit with `&nbsp;` (`2026&nbsp;年`, `1,000&nbsp;人`, `SEI&nbsp;膜`), and write list separators as `&nbsp;· ` so a `·` never starts a line.

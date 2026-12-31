@@ -131,15 +131,16 @@ MARK = (f'<svg class="nav__mark" viewBox="0 0 32 32" aria-hidden="true" focusabl
 def nav(active, current="page"):
     # current="page" on the page itself; "true" inside its section (a blog post under Blog)
     cur = lambda k: f' aria-current="{current}"' if active == k else ""
+    tab = lambda en, zh: f'<span lang="en" data-t="{en}">{en}</span><span lang="zh-CN" data-t="{zh}">{zh}</span>'
     return f"""
   <header class="nav">
     <div class="wrap nav__inner">
       <a class="nav__name" href="/">{MARK}<span class="nav__text">{bi("Qixuan Wang", "王启轩")}</span></a>
       <nav class="nav__links" aria-label="Primary" data-aria-en="Primary" data-aria-zh="主导航">
-        <a href="/"{cur("home")}>{bi("Home", "主页")}</a>
-        <a href="/blog/"{cur("blog")}>{bi("Blog", "博客")}</a>
-        <a href="/principles/"{cur("principles")}>{bi("Principles", "原则")}</a>
-        <a href="/cv/"{cur("cv")}>{bi("CV", "简历")}</a>
+        <a href="/"{cur("home")}>{tab("Home", "主页")}</a>
+        <a href="/blog/"{cur("blog")}>{tab("Blog", "博客")}</a>
+        <a href="/principles/"{cur("principles")}>{tab("Principles", "原则")}</a>
+        <a href="/cv/"{cur("cv")}>{tab("CV", "简历")}</a>
       </nav>
       <div class="nav__tools">
         <span class="nav__sep" aria-hidden="true"></span>
@@ -171,7 +172,7 @@ def side(home=False):
       </p>
       <p class="bio">
         <span lang="en">Ph.D. student at Shanghai Innovation Institute and Shanghai Jiao Tong University. Founder of DoingDream (<span class="nw">书梦AI</span>). Previously at Northwestern (M.S., AI), Duke Kunshan and Duke (B.S., applied math), and Xiaomi.</span>
-        <span lang="zh-CN">上海创智学院&nbsp;×&nbsp;上海交通大学联合培养博士生，书梦&nbsp;AI&nbsp;创始人。本科在昆山杜克大学和杜克大学学应用数学，硕士在美国西北大学读人工智能，曾在小米实习。</span>
+        <span lang="zh-CN">上海创智学院&nbsp;×&nbsp;上海交通大学联合培养博士生，书梦&nbsp;AI&nbsp;创始人。本科在昆山杜克大学和杜克大学学应用数学，硕士在美国西北大学读人工智能，<span class="nw">曾在小米实习。</span></span>
       </p>
       <p class="links">
         <a href="mailto:qixuanwang@sjtu.edu.cn">qixuanwang@sjtu.edu.cn</a>
